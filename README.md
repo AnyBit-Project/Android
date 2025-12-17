@@ -42,9 +42,10 @@ password: Device password (6-digit number)<br>
 Success return：9A00<br>
 
 ## 7.Sign BTC (Sign a single input of BTC)
-`fun signBTC(command: String)`
+`fun signBTC(command: String, password: String)`
 
 command: single input transaction hex([0x80, 0x80, 0x04, 0x00, hashLength, 0x02, hashData])<br>
+password: Device password (6-digit number)<br>
 Success return：xxxxxxxx9A00<br>
 
 
