@@ -74,6 +74,42 @@ seed：Mnemonic phrase to be written<br>
 
 Success return：9A00<br>
 
+## 11.Read 2FA 
+`fun read2fa(password: String)`
+
+password: Device password (6-digit number)<br>
+
+Success return：xxxxxxxx9A00 - The first two hexadecimal characters represent the length of the tag, followed by the ASCII value of the tag.
+For example: 0170026F6F9A00
+01 indicates that the first tag has a length of 1, and 70 represents the ASCII value of the tag 'p';
+02 indicates that the second tag has a length of 2, and 6F6F represents the ASCII value of the second tag 'oo'.<br>
+
+## 12.Write 2FA
+`ffun write2fa(hashStr: String, password: String)`
+
+password: Device password (6-digit number)<br>
+hashStr：name and private hex([(name.len + private.len).toBytes, nameBytes, privateBytes])<br>
+
+Success return：xxxxxxxx9A00 - The first two hexadecimal characters represent the length of the tag, followed by the ASCII value of the tag.
+For example: 0170026F6F9A00
+01 indicates that the first tag has a length of 1, and 70 represents the ASCII value of the tag 'p';
+02 indicates that the second tag has a length of 2, and 6F6F represents the ASCII value of the second tag 'oo'.<br> 
+
+## 13.Get 2FA Code
+`fun get2fa(hashStr: String)`
+
+hashStr: tag length and tag hex(0170, 026F6F, ...)<br>
+
+Success return：xxxxxxxx9A00 - When the NFC command completes successfully (Status Word 0x9A00), the preceding response data must be processed using the platform-provided 2FA derivation mechanism. The response data should be treated as an opaque value and must not be interpreted or transformed directly by the application. The derivation process produces a deterministic, numeric verification code that is always exactly six digits in length and left-padded with zeros if necessary. Applications should rely exclusively on the official SDK or utility method to obtain the final 2FA code.<br>
+
+## 14.Delete 2FA
+`fun delete2fa(hashStr: String, password: String)`
+
+password: Device password (6-digit number)<br>
+hashStr: tag length and tag hex(0170, 026F6F, ...)<br>
+
+Success return：9A00<br>
+
 ## Error Code
 
 - `-1` -- Multiple devices scanned at one time
